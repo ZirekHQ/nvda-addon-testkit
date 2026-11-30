@@ -16,14 +16,14 @@ branding:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: ${{ inputs.python-version }}
     - shell: bash
       env:
         TESTKIT_VERSION: ${{ inputs.testkit-version }}
       run: pip install "nvda-addon-testkit${TESTKIT_VERSION}"
-    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/nvda-testkit
         key: nvda-launcher-${{ inputs.nvda-channel }}-${{ github.run_id }}
