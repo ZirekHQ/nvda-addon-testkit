@@ -13,7 +13,7 @@ Python test kit that drives a real NVDA screen reader from pytest through an RPC
 - Never edit a test to make it pass.
 
 # Python Standards
-- `tests/fake_nvda.py` mirrors the real spy's contract: the same `exec()` namespace semantics, the same error wrapping and the same ordering of `exec_in_nvda_nowait` work. A change to the spy changes the fake in the same PR, and a contract test covers it.
+- `tests/fake_nvda.py` mirrors the real spy's contract: the same `exec()` namespace semantics, the same error wrapping and the same ordering of `exec_in_nvda_nowait` work. A change to the spy's contract changes the fake and its contract test in the same PR.
 - Catch the narrowest error: transport failures raise `ConnectionLost`, and code that expects a restart suppresses only that.
 - Every wait has a budget, and each step gets only the time left in it; timeout messages report the scaled timeout actually used.
 - Validate RPC values and settings at the boundary (`SettingsError` for bad settings; timeouts finite and above zero) and check Win32 call results (`SendInput`) before reporting success. Declare `argtypes` and `restype` for every `ctypes` call.
