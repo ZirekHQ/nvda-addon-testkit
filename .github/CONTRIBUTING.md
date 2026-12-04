@@ -48,7 +48,6 @@ Use the pull request template. Link the issue with `Closes #N` in the PR body wh
 
 - **Commit messages**: short imperative subject, optionally prefixed `fix:` / `feat:` / `ci:` / `chore:` / `docs:` when it clarifies the kind of change. Don't append the `(#NNNNN)` PR-number suffix — GitHub's squash-merge adds it automatically.
 - **Branch naming**: `<type>/<slug>`, e.g. `fix/rpc-race`, `feature/braille-namespace`.
-- **No `Co-Authored-By` trailers.**
 
 ## Cutting a release
 
