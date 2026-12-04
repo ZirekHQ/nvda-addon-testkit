@@ -1,0 +1,29 @@
+# nvda-addon-testkit
+
+Python test kit that drives a real NVDA screen reader from pytest through an RPC "spy" add-on, for testing NVDA add-ons. Human contributors: see [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+
+# Layout
+- `src/nvda_testkit/`: the host side (client, RPC client, process control, provisioning, DSL in `dsl/`, namespaces in `namespaces/`).
+- `spy/globalPlugins/nvda_testkit_spy/`: the add-on that runs inside NVDA. Run `python tools/build_spy.py` after any change under `spy/`.
+- `tests/`: host and spy unit tests against `tests/fake_nvda.py`; `tests_spy/`: spy tests; `tests_e2e/`: real NVDA, Windows only, serial.
+- Docs: Antora pages in `docs/modules/ROOT/pages`.
+
+# Verification
+- `ruff check .`, `ruff format --check .`, `pytest -n auto`.
+- Never edit a test to make it pass.
+
+# Python Standards
+- `tests/fake_nvda.py` mirrors the real spy's contract: the same `exec()` namespace semantics, the same error wrapping and the same ordering of `exec_in_nvda_nowait` work. A change to the spy changes the fake in the same PR, and a contract test covers it.
+- Catch the narrowest error: transport failures raise `ConnectionLost`, and code that expects a restart suppresses only that.
+- Every wait has a budget, and each step gets only the time left in it; timeout messages report the scaled timeout actually used.
+- Validate RPC values and settings at the boundary (`SettingsError` for bad settings; timeouts finite and above zero) and check Win32 call results (`SendInput`) before reporting success. Declare `argtypes` and `restype` for every `ctypes` call.
+- The spy server is a security boundary: create the handshake file with mode `0600` at creation, bound unauthorised reads by size and time, and allow redirects only to `https` NV Access hosts.
+- `...` bodies of `Protocol` members and `@overload` stubs are intended; leave them when a code-quality check flags them.
+
+# Docs
+- Docs claims match the code: name the platform a guarantee holds on (owner-only files hold on POSIX only), list every public error in `errors.adoc`, and keep version ranges and example steps identical across pages.
+- README and docs examples end with the assertion the guide recommends (`nvda.should_have_no_errors()`).
+
+# Git
+- PR titles: short imperative subject with a `fix:` / `feat:` / `ci:` / `chore:` / `docs:` prefix. Branches `<type>/<slug>`.
+- Releases go through `prepare-release.yaml`; never tag by hand. See "Cutting a release" in `.github/CONTRIBUTING.md`.
