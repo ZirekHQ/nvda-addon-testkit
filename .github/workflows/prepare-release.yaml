@@ -179,7 +179,7 @@ jobs:
       ${{ !cancelled() && inputs.dry_run != true &&
       needs.tag-and-release.result == 'success' && needs.pypi.result == 'success' }}
     permissions: {}
-    uses: ZirekHQ/.github/.github/workflows/announce-release.yaml@69725ab591b8f4ddecba5eef2ae74916afccfa3f # v1.3.0
+    uses: ZirekHQ/.github/.github/workflows/announce-release.yaml@9bda4e01378177695b72574c53a9e6f166438f13 # v1.4.1
     with:
       tag: v${{ needs.compute-version.outputs.version }}
     secrets:
