@@ -1,20 +1,8 @@
 name: Sonar fork coverage
 
-# The Sonar job in sonar.yaml is deliberately skipped for fork PRs because
-# forks are never given SONAR_TOKEN. This workflow builds what a real scan
-# needs -- a full checkout (including git history, for Sonar's blame/new-code
-# detection) plus a coverage report -- using only the read-only, secret-less
-# token that `pull_request` gets for fork PRs, and packages it as a plain tar
-# archive artifact.
-#
-# sonar-fork-scan.yaml (triggered by a maintainer commenting `/sonar` on the
-# PR after reviewing the diff) extracts that archive with plain `tar`, never a
-# git operation, so it never runs git fetch/checkout against fork content and
-# never executes anything from the fork -- the archive is only read
-# statically by the Sonar scanner. This workflow must never gain
-# `secrets:` access and must never do anything beyond running the PR's own
-# test suite, exactly as any other fork `pull_request` job already safely
-# does.
+# Forks never get SONAR_TOKEN, so sonar.yaml skips them. This workflow builds
+# the coverage report with only the secretless fork `pull_request` token, and
+# must never gain `secrets:` access. sonar-fork-scan.yaml scans its artifact.
 
 on:
   pull_request:
@@ -95,7 +83,6 @@ jobs:
           # attach its status to the commit branch protection actually
           # checks.
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0 # Sonar needs full history for new-code detection and blame
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -126,11 +113,6 @@ jobs:
           uv run --no-sync python -m coverage combine --append
           uv run --no-sync python -m coverage xml
 
-      - name: Archive workspace for the manual scan workflow
-        run: tar -czf "$RUNNER_TEMP/workspace.tar.gz" --exclude=./.venv --exclude=./.uv-cache -C "$GITHUB_WORKSPACE" .
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: ZirekHQ/.github/actions/sonar-fork-reports@47492917ab2d4cf5d27028eab85bd724d5dd4187 # v1.4.0
         with:
-          name: sonar-fork-workspace
-          path: ${{ runner.temp }}/workspace.tar.gz
-          retention-days: 7
+          reports: coverage.xml
