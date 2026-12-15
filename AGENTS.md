@@ -25,5 +25,7 @@ Python test kit that drives a real NVDA screen reader from pytest through an RPC
 - README and docs examples end with the assertion the guide recommends (`nvda.should_have_no_errors()`).
 
 # Git
-- PR titles: short imperative subject with a `fix:` / `feat:` / `ci:` / `chore:` / `docs:` prefix. Branches `<type>/<slug>`.
+- PR titles: short imperative subject with a `fix:` / `feat:` / `ci:` / `chore:` / `docs:` prefix, ending in the issue id (`(#12)`) or `NO_ISSUE`.
+- Name branches `<type>/<issue>_<snake_case_description>`, or `<type>/NO_ISSUE_<description>` when no issue exists.
+- Keep pre-existing issues out of the change; file an issue instead.
 - Releases go through `prepare-release.yaml`; never tag by hand. See "Cutting a release" in `.github/CONTRIBUTING.md`.
