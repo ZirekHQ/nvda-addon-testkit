@@ -47,7 +47,7 @@ ruff format --check .
 Use the pull request template. Link the issue with `Closes #N` in the PR body where one exists.
 
 - **Commit messages**: short imperative subject, optionally prefixed `fix:` / `feat:` / `ci:` / `chore:` / `docs:` when it clarifies the kind of change. Don't append the `(#NNNNN)` PR-number suffix — GitHub's squash-merge adds it automatically.
-- **Branch naming**: `<type>/<slug>`, e.g. `fix/rpc-race`, `feature/braille-namespace`.
+- **Branch naming**: `<type>/<issue>_<snake_case_description>` (`<issue>` is the bare number), e.g. `fix/42_rpc_race`, or `<type>/NO_ISSUE_<snake_case_description>` when no issue exists, e.g. `feature/NO_ISSUE_braille_namespace`.
 
 ## Cutting a release
 

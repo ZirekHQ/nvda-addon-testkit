@@ -27,5 +27,5 @@ Python test kit that drives a real NVDA screen reader from pytest through an RPC
 # Git
 - PR titles: short imperative subject with a `fix:` / `feat:` / `ci:` / `chore:` / `docs:` prefix, ending in the issue id (`(#12)`) or `NO_ISSUE`.
 - Name branches `<type>/<issue>_<snake_case_description>` (`<issue>` is the bare number, e.g. `116`), or `<type>/NO_ISSUE_<snake_case_description>` when no issue exists.
-- Keep pre-existing issues out of the change; file an issue instead.
+- Keep pre-existing issues unrelated to the assigned issue out of the change; file an issue for them instead.
 - Releases go through `prepare-release.yaml`; never tag by hand. See "Cutting a release" in `.github/CONTRIBUTING.md`.
