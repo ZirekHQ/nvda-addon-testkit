@@ -134,7 +134,7 @@ def test_restore_survives_a_change_during_the_walk(api):
 
 
 def test_snapshot_says_so_when_the_config_never_stops_changing(api):
-    _install_racy_section(changes=1000)
+    _install_racy_section(changes=10)
     with pytest.raises(RuntimeError, match="configuration kept changing"):
         api.config_snapshot()
 
